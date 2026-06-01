@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio – Nguyễn Tiến Huy</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue:    #1565C0;
+  --blue2:   #1976D2;
+  --blue3:   #42A5F5;
+  --accent:  #0288D1;
+  --teal:    #00ACC1;
+  --bg:      #FFFFFF;
+  --bg2:     #F0F6FF;
+  --bg3:     #E3F0FF;
+  --text:    #0D1B2A;
+  --muted:   #4A6080;
+  --border:  #C8DEFF;
+  --shadow:  rgba(21,101,192,0.10);
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top:0; width:100%; z-index:100;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1.5px solid var(--border);
+  padding: 14px 6%;
+  display: flex; justify-content: space-between; align-items: center;
+  box-shadow: 0 2px 16px var(--shadow);
+}
+.nav-logo {
+  font-weight: 900; font-size: 1.05rem;
+  color: var(--blue);
+  letter-spacing: -0.01em;
+}
+.nav-logo span { color: var(--teal); }
+.nav-links { display: flex; gap: 28px; list-style: none; }
+.nav-links a {
+  color: var(--muted); text-decoration: none;
+  font-size: 0.88rem; font-weight: 700;
+  transition: color 0.2s; letter-spacing: 0.01em;
+}
+.nav-links a:hover { color: var(--blue); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  padding: 110px 6% 70px;
+  background: linear-gradient(135deg, #EBF4FF 0%, #FFFFFF 50%, #E0F7FA 100%);
+  position: relative; overflow: hidden;
+}
+.hero-blob {
+  position: absolute; pointer-events: none;
+}
+.blob1 {
+  top: -120px; right: -80px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(21,101,192,0.12) 0%, transparent 70%);
+}
+.blob2 {
+  bottom: -80px; left: -60px;
+  width: 380px; height: 380px;
+  background: radial-gradient(circle, rgba(0,172,193,0.14) 0%, transparent 70%);
+}
+.hero-content { max-width: 680px; position: relative; z-index: 1; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: #E3F2FD;
+  border: 1.5px solid #90CAF9;
+  color: var(--blue2);
+  padding: 7px 18px; border-radius: 100px;
+  font-size: 0.8rem; font-weight: 800;
+  margin-bottom: 26px; font-family: 'DM Mono', monospace;
+  letter-spacing: 0.04em;
+}
+.hero-name {
+  font-size: clamp(2.4rem, 5.5vw, 4rem);
+  font-weight: 900; line-height: 1.1;
+  color: var(--text); margin-bottom: 6px;
+}
+.hero-name .highlight {
+  color: var(--blue);
+  position: relative;
+}
+.hero-name .highlight::after {
+  content: '';
+  position: absolute; bottom: 2px; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--blue3), var(--teal));
+  border-radius: 4px;
+  opacity: 0.5;
+}
+.hero-title {
+  font-family: 'DM Mono', monospace;
+  font-size: 1rem; color: var(--accent);
+  font-weight: 500; margin-bottom: 22px;
+  letter-spacing: 0.02em;
+}
+.hero-title::before { content: '> '; color: var(--teal); }
+.hero-desc {
+  font-size: 1.05rem; line-height: 1.75;
+  color: var(--muted); max-width: 580px; margin-bottom: 36px;
+}
+.hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+.btn-primary {
+  background: var(--blue);
+  color: white; padding: 14px 32px; border-radius: 12px;
+  font-weight: 800; text-decoration: none; font-size: 0.95rem;
+  transition: all 0.25s;
+  box-shadow: 0 4px 18px rgba(21,101,192,0.35);
+}
+.btn-primary:hover {
+  background: #0D47A1;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(21,101,192,0.45);
+}
+.btn-secondary {
+  background: white; border: 2px solid var(--border);
+  color: var(--blue); padding: 13px 30px; border-radius: 12px;
+  font-weight: 800; text-decoration: none; font-size: 0.95rem;
+  transition: all 0.25s;
+}
+.btn-secondary:hover { border-color: var(--blue); background: #EBF4FF; }
+
+/* STATS */
+.stats { display: flex; gap: 14px; margin-top: 48px; flex-wrap: wrap; }
+.stat-box {
+  background: white;
+  border: 1.5px solid var(--border);
+  border-radius: 16px; padding: 18px 28px; text-align: center;
+  box-shadow: 0 2px 12px var(--shadow);
+}
+.stat-num {
+  font-size: 2.2rem; font-weight: 900;
+  color: var(--blue);
+}
+.stat-label { font-size: 0.78rem; color: var(--muted); margin-top: 3px; font-weight: 700; }
+
+/* ── SECTIONS ── */
+section { padding: 80px 6%; }
+.section-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem; letter-spacing: 0.18em;
+  color: var(--accent); font-weight: 500;
+  margin-bottom: 10px; text-transform: uppercase;
+}
+.section-title {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 900; margin-bottom: 44px; color: var(--text);
+}
+.section-title span {
+  color: var(--blue);
+  border-bottom: 3px solid var(--blue3);
+  padding-bottom: 1px;
+}
+
+/* ── SKILLS ── */
+#skills { background: var(--bg2); }
+.skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.skill-item {
+  background: white; border: 1.5px solid var(--border);
+  border-radius: 14px; padding: 20px 22px;
+  box-shadow: 0 2px 10px var(--shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.skill-item:hover { transform: translateY(-3px); box-shadow: 0 6px 20px var(--shadow); }
+.skill-header { display: flex; justify-content: space-between; margin-bottom: 12px; align-items: center; }
+.skill-name { font-weight: 800; font-size: 0.92rem; color: var(--text); }
+.skill-percent {
+  color: var(--blue); font-weight: 700;
+  font-family: 'DM Mono', monospace; font-size: 0.88rem;
+}
+.skill-bar { height: 8px; background: var(--bg3); border-radius: 100px; overflow: hidden; }
+.skill-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--blue), var(--blue3));
+  border-radius: 100px;
+  width: 0;
+  transition: width 1.2s cubic-bezier(.4,0,.2,1);
+}
+
+/* ── PROJECTS ── */
+#projects { background: var(--bg); }
+.projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
+.project-card {
+  background: white;
+  border: 1.5px solid var(--border);
+  border-radius: 20px; padding: 28px;
+  transition: all 0.3s;
+  box-shadow: 0 2px 12px var(--shadow);
+  position: relative; overflow: hidden;
+}
+.project-card::after {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, var(--blue), var(--teal));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.3s;
+}
+.project-card:hover { transform: translateY(-5px); box-shadow: 0 14px 40px rgba(21,101,192,0.15); border-color: var(--blue3); }
+.project-card:hover::after { transform: scaleX(1); }
+.project-result {
+  display: inline-block;
+  background: #E3F2FD; border: 1.5px solid #90CAF9;
+  color: var(--blue2); padding: 4px 14px; border-radius: 100px;
+  font-size: 0.76rem; font-weight: 800; margin-bottom: 14px;
+  font-family: 'DM Mono', monospace;
+}
+.project-title { font-size: 1.1rem; font-weight: 800; margin-bottom: 10px; color: var(--text); }
+.project-desc { color: var(--muted); font-size: 0.9rem; line-height: 1.65; margin-bottom: 16px; }
+.project-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.tag {
+  background: #EBF4FF; border: 1.5px solid var(--border);
+  color: var(--blue2); padding: 4px 12px; border-radius: 8px;
+  font-size: 0.76rem; font-weight: 800;
+}
+.project-link { color: var(--accent); font-weight: 800; text-decoration: none; font-size: 0.88rem; }
+.project-link:hover { text-decoration: underline; }
+
+/* ── TIMELINE ── */
+#experience { background: var(--bg2); }
+.timeline { position: relative; padding-left: 32px; max-width: 800px; }
+.timeline::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+  width: 2.5px;
+  background: linear-gradient(to bottom, var(--blue), var(--teal));
+  border-radius: 2px;
+}
+.timeline-item { position: relative; margin-bottom: 36px; }
+.timeline-dot {
+  position: absolute; left: -41px; top: 8px;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--blue);
+  border: 3px solid white;
+  box-shadow: 0 0 0 3px var(--blue3);
+}
+.timeline-content {
+  background: white; border: 1.5px solid var(--border);
+  border-radius: 16px; padding: 24px 26px;
+  box-shadow: 0 2px 12px var(--shadow);
+}
+.tl-header {
+  display: flex; justify-content: space-between;
+  align-items: flex-start; flex-wrap: wrap; gap: 10px; margin-bottom: 8px;
+}
+.tl-header h3 { font-size: 1.05rem; font-weight: 900; color: var(--blue); }
+.tl-time {
+  background: #E8F5E9; border: 1.5px solid #A5D6A7;
+  color: #2E7D32; padding: 4px 14px; border-radius: 100px;
+  font-size: 0.76rem; font-weight: 800;
+  font-family: 'DM Mono', monospace; white-space: nowrap;
+}
+.tl-company { color: var(--muted); font-size: 0.88rem; margin-bottom: 14px; font-weight: 700; }
+.tl-list { list-style: none; }
+.tl-list li {
+  position: relative; padding-left: 18px;
+  color: var(--muted); font-size: 0.9rem; line-height: 1.6; margin-bottom: 6px;
+}
+.tl-list li::before { content: '▸'; position: absolute; left: 0; color: var(--blue3); font-size: 0.8rem; }
+
+/* ── EDUCATION & CERTS ── */
+#education { background: var(--bg); }
+.edu-cert-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+@media (max-width: 700px) { .edu-cert-grid { grid-template-columns: 1fr; } }
+.edu-card {
+  background: white; border: 1.5px solid var(--border);
+  border-radius: 16px; padding: 22px;
+  display: flex; gap: 16px; align-items: flex-start;
+  box-shadow: 0 2px 10px var(--shadow); margin-bottom: 16px;
+  transition: all 0.2s;
+}
+.edu-card:hover { border-color: var(--blue3); transform: translateY(-2px); }
+.edu-icon { font-size: 2rem; }
+.edu-card h3 { font-weight: 800; margin-bottom: 4px; color: var(--text); font-size: 0.98rem; }
+.edu-card p { color: var(--muted); font-size: 0.86rem; line-height: 1.6; }
+.edu-meta { color: var(--blue2) !important; font-weight: 700 !important; margin-top: 4px; }
+.cert-item {
+  background: white; border: 1.5px solid var(--border);
+  border-left: 4px solid var(--blue);
+  border-radius: 12px; padding: 14px 18px;
+  font-size: 0.88rem; font-weight: 700; color: var(--text);
+  margin-bottom: 10px; display: flex; align-items: center; gap: 10px;
+  box-shadow: 0 2px 8px var(--shadow);
+  transition: all 0.2s;
+}
+.cert-item:hover { border-left-color: var(--teal); background: var(--bg2); }
+.cert-dot { color: var(--blue3); font-size: 0.7rem; }
+
+/* ── CONTACT ── */
+#contact { background: var(--bg2); text-align: center; }
+.contact-intro { color: var(--muted); max-width: 500px; margin: 0 auto 36px; font-size: 1rem; line-height: 1.7; }
+.contact-cards { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.contact-card {
+  background: white; border: 1.5px solid var(--border);
+  border-radius: 16px; padding: 22px 30px; text-decoration: none;
+  color: var(--text); transition: all 0.3s;
+  min-width: 190px; box-shadow: 0 2px 12px var(--shadow);
+}
+.contact-card:hover {
+  border-color: var(--blue);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(21,101,192,0.2);
+}
+.contact-card .icon { font-size: 1.7rem; margin-bottom: 8px; }
+.contact-card .c-label { font-size: 0.74rem; color: var(--muted); margin-bottom: 4px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.contact-card .c-val { font-weight: 800; font-size: 0.88rem; color: var(--blue); }
+
+/* ── FOOTER ── */
+footer {
+  text-align: center; padding: 28px;
+  border-top: 1.5px solid var(--border);
+  color: var(--muted); font-size: 0.84rem; background: white;
+}
+
+/* ── ANIMATION ── */
+.fade-in { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">📊 <span>Nguyễn Tiến Huy</span></div>
+  <ul class="nav-links">
+    <li><a href="#skills">Kỹ năng</a></li>
+    <li><a href="#projects">Dự án</a></li>
+    <li><a href="#experience">Kinh nghiệm</a></li>
+    <li><a href="#education">Học vấn</a></li>
+    <li><a href="#contact">Liên hệ</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-blob blob1"></div>
+  <div class="hero-blob blob2"></div>
+  <div class="hero-content">
+    <div class="hero-badge">📊 10 năm kinh nghiệm · Data Manager</div>
+    <h1 class="hero-name">
+      Xin chào, tôi là<br>
+      <span class="highlight">Nguyễn Tiến Huy</span>
+    </h1>
+    <p class="hero-title">Data Manager · Data Governance · BI Strategy</p>
+    <p class="hero-desc">Với hơn 10 năm kinh nghiệm trong lĩnh vực quản lý dữ liệu, tôi chuyên xây dựng hạ tầng dữ liệu doanh nghiệp, quản trị chất lượng dữ liệu và dẫn dắt các nhóm Data. Tôi giúp tổ chức biến dữ liệu thô thành tài sản chiến lược.</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary">Xem dự án →</a>
+      <a href="#contact" class="btn-secondary">Liên hệ tôi</a>
+    </div>
+    <div class="stats">
+      <div class="stat-box">
+        <div class="stat-num">10+</div>
+        <div class="stat-label">Năm kinh nghiệm</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">4+</div>
+        <div class="stat-label">Dự án lớn</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Công ty</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">5</div>
+        <div class="stat-label">Chứng chỉ</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="fade-in">
+    <p class="section-label">Công cụ & Chuyên môn</p>
+    <h2 class="section-title">Kỹ năng <span>chuyên môn</span></h2>
+    <div class="skills-grid">
+        <div class="skill-item">
+            <div class="skill-header">
+                <span class="skill-name">SQL / Database Design</span>
+                <span class="skill-percent">95%</span>
+            </div>
+            <div class="skill-bar">
+                <div class="skill-fill" style="--w:95%"></div>
+            </div>
+        </div>
+        <div class="skill-item">
+            <div class="skill-header">
+                <span class="skill-name">Data Governance & Quality</span>
+                <span class="skill-percent">92%</span>
+            </div>
+            <div class="skill-bar">
+                <div class="skill-fill" style="--w:92%"></div>
+            </div>
+        </div>
+        <div class="skill-item">
+            <div class="skill-header">
+                <span class="skill-name">Power BI / Tableau</span>
+                <span class="skill-percent">88%</span>
+            </div>
+            <div class="skill-bar">
+                <div class="skill-fill" style="--w:88%"></div>
+            </div>
+        </div>
+        <div class="skill-item">
+            <div class="skill-header">
+                <span class="skill-name">Python / ETL Pipeline</span>
+                <span class="skill-percent">82%</span>
+            </div>
+            <div class="skill-bar">
+                <div class="skill-fill" style="--w:82%"></div>
+            </div>
+        </div>
+        <div class="skill-item">
+            <div class="skill-header">
+                <span class="skill-name">Azure / AWS Data Services</span>
+                <span class="skill-percent">78%</span>
+            </div>
+            <div class="skill-bar">
+                <div class="skill-fill" style="--w:78%"></div>
+            </div>
+        </div>
+        <div class="skill-item">
+            <div class="skill-header">
+                <span class="skill-name">Excel / Google Sheets</span>
+                <span class="skill-percent">97%</span>
+            </div>
+            <div class="skill-bar">
+                <div class="skill-fill" style="--w:97%"></div>
+            </div>
+        </div>
+        <div class="skill-item">
+            <div class="skill-header">
+                <span class="skill-name">Data Warehouse (Kimball)</span>
+                <span class="skill-percent">85%</span>
+            </div>
+            <div class="skill-bar">
+                <div class="skill-fill" style="--w:85%"></div>
+            </div>
+        </div>
+        <div class="skill-item">
+            <div class="skill-header">
+                <span class="skill-name">Team Leadership</span>
+                <span class="skill-percent">90%</span>
+            </div>
+            <div class="skill-bar">
+                <div class="skill-fill" style="--w:90%"></div>
+            </div>
+        </div></div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="fade-in">
+    <p class="section-label">Portfolio</p>
+    <h2 class="section-title">Dự án <span>nổi bật</span></h2>
+    <div class="projects-grid">
+        <div class="project-card">
+            <div class="project-result">Giảm 85% thời gian báo cáo</div>
+            <h3 class="project-title">Xây dựng Data Warehouse doanh nghiệp</h3>
+            <p class="project-desc">Thiết kế và triển khai kho dữ liệu tập trung cho tập đoàn 3,000+ nhân sự, tích hợp 12 hệ thống nguồn, giảm thời gian báo cáo từ 3 ngày xuống 2 giờ.</p>
+            <div class="project-tags"><span class="tag">SQL Server</span><span class="tag">SSIS</span><span class="tag">Power BI</span><span class="tag">Azure</span></div>
+            <a href="#" class="project-link">Xem chi tiết →</a>
+        </div>
+        <div class="project-card">
+            <div class="project-result">Độ chính xác 98.5%</div>
+            <h3 class="project-title">Chương trình Data Governance toàn công ty</h3>
+            <p class="project-desc">Xây dựng bộ quy chuẩn dữ liệu, data dictionary và quy trình kiểm soát chất lượng dữ liệu cho toàn bộ các phòng ban, nâng độ chính xác dữ liệu lên 98.5%.</p>
+            <div class="project-tags"><span class="tag">Collibra</span><span class="tag">SQL</span><span class="tag">Python</span><span class="tag">Confluence</span></div>
+            <a href="#" class="project-link">Xem chi tiết →</a>
+        </div>
+        <div class="project-card">
+            <div class="project-result">200 giờ/tháng tiết kiệm</div>
+            <h3 class="project-title">Hệ thống báo cáo tự động hóa</h3>
+            <p class="project-desc">Tự động hóa 40+ báo cáo định kỳ bằng Python + Power BI, giải phóng 200 giờ làm việc thủ công mỗi tháng cho đội ngũ.</p>
+            <div class="project-tags"><span class="tag">Python</span><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Pandas</span></div>
+            <a href="#" class="project-link">Xem chi tiết →</a>
+        </div>
+        <div class="project-card">
+            <div class="project-result">Zero downtime migration</div>
+            <h3 class="project-title">Migration dữ liệu lên Cloud</h3>
+            <p class="project-desc">Dẫn dắt dự án di chuyển toàn bộ hạ tầng dữ liệu on-premise lên Azure, đảm bảo zero downtime và bảo toàn 100% dữ liệu lịch sử 8 năm.</p>
+            <div class="project-tags"><span class="tag">Azure Data Factory</span><span class="tag">Azure SQL</span><span class="tag">Python</span><span class="tag">Git</span></div>
+            <a href="#" class="project-link">Xem chi tiết →</a>
+        </div></div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="fade-in">
+    <p class="section-label">Career Journey</p>
+    <h2 class="section-title">Kinh nghiệm <span>làm việc</span></h2>
+    <div class="timeline">
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="tl-header">
+                    <div>
+                        <h3>Senior Data Manager</h3>
+                        <p class="tl-company">🏢 Tập đoàn ABC</p>
+                    </div>
+                    <span class="tl-time">2020 - Nay</span>
+                </div>
+                <ul class="tl-list"><li>Quản lý đội ngũ 8 Data Analyst và Data Engineer</li><li>Định hướng chiến lược dữ liệu toàn tập đoàn, làm việc trực tiếp với C-level</li><li>Xây dựng và triển khai Data Governance framework từ đầu</li><li>Ngân sách quản lý: 2 tỷ VNĐ/năm cho hạ tầng & nhân lực dữ liệu</li></ul>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="tl-header">
+                    <div>
+                        <h3>Data Manager</h3>
+                        <p class="tl-company">🏢 Công ty XYZ Technology</p>
+                    </div>
+                    <span class="tl-time">2016 - 2020</span>
+                </div>
+                <ul class="tl-list"><li>Quản lý hệ thống cơ sở dữ liệu 50TB+ cho nền tảng thương mại điện tử</li><li>Thiết kế Data Warehouse và các quy trình ETL phức tạp</li><li>Đào tạo và mentoring 5 junior analyst</li></ul>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="tl-header">
+                    <div>
+                        <h3>Data Analyst</h3>
+                        <p class="tl-company">🏢 Công ty DEF</p>
+                    </div>
+                    <span class="tl-time">2014 - 2016</span>
+                </div>
+                <ul class="tl-list"><li>Phân tích dữ liệu kinh doanh hỗ trợ ra quyết định cho ban lãnh đạo</li><li>Xây dựng báo cáo tự động bằng SQL và Excel VBA</li></ul>
+            </div>
+        </div></div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="fade-in">
+    <p class="section-label">Background</p>
+    <h2 class="section-title">Học vấn & <span>Chứng chỉ</span></h2>
+    <div class="edu-cert-grid">
+      <div>
+        <div class="edu-card">
+            <div class="edu-icon">🎓</div>
+            <div>
+                <h3>Thạc sĩ Hệ thống Thông tin</h3>
+                <p>Đại học Kinh tế Quốc dân</p>
+                <p class="edu-meta">2014 - 2016 &nbsp;·&nbsp; GPA 3.6/4.0</p>
+            </div>
+        </div>
+        <div class="edu-card">
+            <div class="edu-icon">🎓</div>
+            <div>
+                <h3>Cử nhân Công nghệ Thông tin</h3>
+                <p>Đại học Bách Khoa Hà Nội</p>
+                <p class="edu-meta">2010 - 2014 &nbsp;·&nbsp; GPA 3.3/4.0</p>
+            </div>
+        </div></div>
+      <div><div class="cert-item"><span class="cert-dot">✦</span> Microsoft Certified: Data Analyst Associate (2023)</div><div class="cert-item"><span class="cert-dot">✦</span> Google Professional Data Engineer (2022)</div><div class="cert-item"><span class="cert-dot">✦</span> Certified Data Management Professional – CDMP (2021)</div><div class="cert-item"><span class="cert-dot">✦</span> AWS Certified Cloud Practitioner (2021)</div><div class="cert-item"><span class="cert-dot">✦</span> Tableau Desktop Specialist (2020)</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="fade-in">
+    <p class="section-label">Get in touch</p>
+    <h2 class="section-title" style="margin-bottom:16px">Liên hệ <span>với tôi</span></h2>
+    <p class="contact-intro">Tôi luôn sẵn sàng trao đổi về cơ hội mới, dự án thú vị hoặc các thách thức về dữ liệu!</p>
+    <div class="contact-cards">
+      <a href="mailto:nguyentienhuy@gmail.com" class="contact-card">
+        <div class="icon">📧</div>
+        <div class="c-label">Email</div>
+        <div class="c-val">nguyentienhuy@gmail.com</div>
+      </a>
+      <a href="tel:0912345678" class="contact-card">
+        <div class="icon">📱</div>
+        <div class="c-label">Điện thoại</div>
+        <div class="c-val">0912 345 678</div>
+      </a>
+      <a href="https://linkedin.com/in/nguyentienhuy" target="_blank" class="contact-card">
+        <div class="icon">💼</div>
+        <div class="c-label">LinkedIn</div>
+        <div class="c-val">linkedin.com/in/nguyentienhuy</div>
+      </a>
+      <a href="https://github.com/nguyentienhuy" target="_blank" class="contact-card">
+        <div class="icon">🐙</div>
+        <div class="c-label">GitHub</div>
+        <div class="c-val">github.com/nguyentienhuy</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Thiết kế & phát triển bởi <strong style="color:var(--blue)">Nguyễn Tiến Huy</strong> &nbsp;·&nbsp; Data Manager &nbsp;·&nbsp; 10+ năm kinh nghiệm</p>
+</footer>
+
+<script>
+  // Skill bar animation on scroll
+  const skillObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.skill-fill').forEach(bar => {
+          bar.style.width = bar.style.getPropertyValue('--w');
+        });
+      }
+    });
+  }, { threshold: 0.2 });
+  document.querySelectorAll('.skills-grid').forEach(g => skillObserver.observe(g));
+
+  // Fade-in on scroll
+  const fadeObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fade-in').forEach(el => fadeObserver.observe(el));
+</script>
+</body>
+</html>
